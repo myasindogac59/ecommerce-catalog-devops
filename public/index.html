@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🛒 E-Ticaret Katalog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            color: #1a1a2e;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+        }
+
+        header span {
+            background: #e94560;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #1a1a2e;
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section h2 {
+            margin-bottom: 16px;
+            font-size: 1rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-grid input,
+        .form-grid select,
+        .form-grid textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border 0.2s;
+            font-family: inherit;
+        }
+
+        .form-grid input:focus,
+        .form-grid select:focus,
+        .form-grid textarea:focus {
+            border-color: #1a1a2e;
+        }
+
+        .form-grid textarea {
+            grid-column: 1 / -1;
+            height: 80px;
+            resize: none;
+        }
+
+        .btn-add {
+            grid-column: 1 / -1;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background: #c73652;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .products-header h2 {
+            font-size: 1.2rem;
+        }
+
+        .badge {
+            background: #1a1a2e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f0f2f5;
+        }
+
+        .product-body {
+            padding: 16px;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #e94560;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #1a1a2e;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+
+        .product-stock {
+            font-size: 0.78rem;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .btn-delete {
+            background: transparent;
+            border: 2px solid #e94560;
+            color: #e94560;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #e94560;
+            color: white;
+        }
+        .status {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px;
+            color: #aaa;
+            grid-column: 1 / -1;
+        }
+
+        .empty span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🛒 E-Ticaret Katalog</h1>
+        <span>Docker + Jenkins CI/CD</span>
+    </header>
+
+    <div class="container">
+        <div class="form-section">
+            <h2>➕ Yeni Ürün Ekle</h2>
+            <div id="status" class="status"></div>
+            <div class="form-grid">
+                <input type="text" id="name" placeholder="Ürün adı *" />
+                <input type="number" id="price" placeholder="Fiyat (₺) *" min="0" />
+                <select id="category">
+                    <option value="">Kategori seç *</option>
+                    <option value="elektronik">Elektronik</option>
+                    <option value="giyim">Giyim</option>
+                    <option value="kitap">Kitap</option>
+                    <option value="spor">Spor</option>
+                    <option value="ev">Ev</option>
+                </select>
+                <input type="number" id="stock" placeholder="Stok adedi" min="0" />
+                <textarea id="description" placeholder="Ürün açıklaması *"></textarea>
+                <button class="btn-add" onclick="addProduct()">+ Ürün Ekle</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('')">Tümü</button>
+            <button class="filter-btn" onclick="filterProducts('elektronik')">Elektronik</button>
+            <button class="filter-btn" onclick="filterProducts('giyim')">Giyim</button>
+            <button class="filter-btn" onclick="filterProducts('kitap')">Kitap</button>
+            <button class="filter-btn" onclick="filterProducts('spor')">Spor</button>
+            <button class="filter-btn" onclick="filterProducts('ev')">Ev</button>
+        </div>
+
+        <div class="products-header">
+            <h2>📦 Ürünler</h2>
+            <span class="badge" id="count">0 ürün</span>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+            <div class="empty"><span>📦</span>Yükleniyor...</div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentCategory = '';
+        function showStatus(msg, type) {
+            const el = document.getElementById('status');
+            el.textContent = msg;
+            el.className = `status ${type}`;
+            setTimeout(() => el.className = 'status', 3000);
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('tr-TR', {
+                style: 'currency', currency: 'TRY'
+            }).format(price);
+        }
+
+        async function loadProducts(category = '') {
+            const url = category ? `/products?category=${category}` : '/products';
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                const grid = document.getElementById('products-grid');
+                const countEl = document.getElementById('count');
+
+                countEl.textContent = `${data.count} ürün`;
+
+                if (data.count === 0) {
+                    grid.innerHTML = '<div class="empty"><span>📦</span>Henüz ürün yok.</div>';
+                    return;
+                }
+
+                grid.innerHTML = data.data.map(p => `
+          <div class="product-card" id="product-${p._id}">
+            <img class="product-image"
+                 src="${p.imageUrl}"
+                 alt="${p.name}"
+                 onerror="this.src='https://via.placeholder.com/300x180?text=Ürün'"/>
+            <div class="product-body">
+              <div class="product-category">${p.category}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-desc">${p.description}</div>
+              <div class="product-footer">
+                <div>
+                  <div class="product-price">${formatPrice(p.price)}</div>
+                  <div class="product-stock">Stok: ${p.stock}</div>
+                </div>
+                <button class="btn-delete" onclick="deleteProduct('${p._id}')">🗑 Sil</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+            } catch (err) {
+                document.getElementById('products-grid').innerHTML =
+                    '<div class="empty"><span>❌</span>API\'ye bağlanılamadı.</div>';
+            }
+        }
+
+        function filterProducts(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase() === (category || 'tümü'));
+            });
+            loadProducts(category);
+        }
+
+        async function addProduct() {
+            const name = document.getElementById('name').value.trim();
+            const price = document.getElementById('price').value;
+            const category = document.getElementById('category').value;
+            const stock = document.getElementById('stock').value || 0;
+            const description = document.getElementById('description').value.trim();
+
+            if (!name || !price || !category || !description) {
+                showStatus('Zorunlu alanları doldurun!', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch('/products', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, price: Number(price), category, stock: Number(stock), description })
+                });
+
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message);
+
+                ['name', 'price', 'category', 'stock', 'description'].forEach(id => {
+                    document.getElementById(id).value = '';
+                });
+
+                showStatus('Ürün eklendi!', 'success');
+                loadProducts(currentCategory);
+
+            } catch (err) {
+                showStatus(`${err.message}`, 'error');
+            }
+        }
+        async function deleteProduct(id) {
+            if (!confirm('Bu ürünü silmek istediğine emin misin?')) return;
+
+            try {
+                await fetch(`/products/${id}`, { method: 'DELETE' });
+                showStatus('🗑 Ürün silindi.', 'success');
+                loadProducts(currentCategory);
+            } catch (err) {
+                showStatus('Silinemedi!', 'error');
+            }
+        }
+
+        loadProducts();
+    </script>
+
+</body>
+</html>
