@@ -35,6 +35,7 @@ pipeline {
                 echo 'Tüm testler geçti!'
                 echo "${APP_NAME} başarıyla build edildi!"
                 echo "Build tarihi: ${new Date()}"
+                echo 'Webhook ile tetiklendi!'
             }
         }
     }
